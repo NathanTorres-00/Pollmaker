@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Overflow Merch Design Poll</title>
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gold: #FFD700;
+            --silver: #C0C0C0;
+            --bronze: #CD7F32;
+            --shadow-sm: 0 4px 6px rgba(0,0,0,0.1);
+            --shadow-md: 0 10px 30px rgba(0,0,0,0.2);
+            --shadow-lg: 0 15px 40px rgba(0,0,0,0.3);
+            --transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background Particles */
+        .bg-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header Animations */
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 2px 2px 4px rgba(0,0,0,0.3), 0 0 10px rgba(255,255,255,0.2); }
+            to { text-shadow: 2px 2px 4px rgba(0,0,0,0.3), 0 0 20px rgba(255,255,255,0.4); }
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            margin-bottom: 15px;
+            animation: fadeIn 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .instructions {
+            background: rgba(255,255,255,0.2);
+            padding: 15px 25px;
+            border-radius: 10px;
+            display: inline-block;
+            backdrop-filter: blur(10px);
+            animation: fadeIn 1s ease-out 0.5s both;
+            transition: transform var(--transition-base);
+        }
+
+        .instructions:hover {
+            transform: scale(1.05);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 30px;
+            animation: fadeIn 1s ease-out 0.7s both;
+        }
+
+        .progress-text {
+            color: white;
+            text-align: center;
+            margin-bottom: 10px;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold), var(--silver), var(--bronze));
+            border-radius: 10px;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Gallery Grid with Staggered Animation */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .design-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: transform var(--transition-base), box-shadow var(--transition-base);
+            position: relative;
+            opacity: 0;
+            animation: cardEntrance 0.6s ease-out forwards;
+            transform-style: preserve-3d;
+        }
+
+        @keyframes cardEntrance {
+            from {
+                opacity: 0;
+                transform: translateY(30px) rotateX(-10deg);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) rotateX(0);
+            }
+        }
+
+        /* Stagger delay for cards */
+        .design-card:nth-child(1) { animation-delay: 0.1s; }
+        .design-card:nth-child(2) { animation-delay: 0.15s; }
+        .design-card:nth-child(3) { animation-delay: 0.2s; }
+        .design-card:nth-child(4) { animation-delay: 0.25s; }
+        .design-card:nth-child(5) { animation-delay: 0.3s; }
+        .design-card:nth-child(6) { animation-delay: 0.35s; }
+        .design-card:nth-child(7) { animation-delay: 0.4s; }
+        .design-card:nth-child(8) { animation-delay: 0.45s; }
+        .design-card:nth-child(9) { animation-delay: 0.5s; }
+        .design-card:nth-child(10) { animation-delay: 0.55s; }
+        .design-card:nth-child(11) { animation-delay: 0.6s; }
+        .design-card:nth-child(12) { animation-delay: 0.65s; }
+        .design-card:nth-child(13) { animation-delay: 0.7s; }
+        .design-card:nth-child(14) { animation-delay: 0.75s; }
+
+        .design-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .design-card.first-place {
+            border: 4px solid var(--gold);
+            animation: borderPulse 1.5s ease-in-out infinite;
+        }
+
+        .design-card.second-place {
+            border: 4px solid var(--silver);
+            animation: borderPulse 1.5s ease-in-out infinite;
+        }
+
+        .design-card.third-place {
+            border: 4px solid var(--bronze);
+            animation: borderPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes borderPulse {
+            0%, 100% { box-shadow: 0 0 0 0 currentColor; }
+            50% { box-shadow: 0 0 20px 5px currentColor; }
+        }
+
+        /* Rank Badge Animations */
+        .rank-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2em;
+            color: white;
+            z-index: 10;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            animation: badgePop 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) both;
+        }
+
+        @keyframes badgePop {
+            0% {
+                transform: scale(0) rotate(-180deg);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1) rotate(0);
+                opacity: 1;
+            }
+        }
+
+        .rank-badge.first {
+            background: linear-gradient(135deg, var(--gold), #FFA500);
+            animation: badgePop 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) both, spin 3s linear infinite;
+        }
+
+        .rank-badge.second {
+            background: linear-gradient(135deg, var(--silver), #A0A0A0);
+        }
+
+        .rank-badge.third {
+            background: linear-gradient(135deg, var(--bronze), #B8860B);
+        }
+
+        @keyframes spin {
+            0%, 90%, 100% { transform: rotate(0deg); }
+            95% { transform: rotate(360deg); }
+        }
+
+        .image-container {
+            position: relative;
+            padding-top: 100%;
+            background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+            overflow: hidden;
+        }
+
+        .image-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+            animation: imageShimmer 2s infinite;
+        }
+
+        @keyframes imageShimmer {
+            0% { left: -100%; }
+            50%, 100% { left: 100%; }
+        }
+
+        .image-container img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-base);
+        }
+
+        .design-card:hover .image-container img {
+            transform: scale(1.1);
+        }
+
+        .card-footer {
+            padding: 20px;
+        }
+
+        .design-title {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        /* Enhanced Vote Buttons */
+        .vote-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .vote-btn {
+            padding: 10px;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 8px;
+            font-size: 0.9em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vote-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .vote-btn:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .vote-btn:hover:not(:disabled) {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .vote-btn:active:not(:disabled) {
+            transform: translateY(-1px) scale(1.02);
+        }
+
+        .vote-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .vote-btn.first {
+            background: linear-gradient(135deg, var(--gold), #FFA500);
+            color: white;
+            border-color: var(--gold);
+            animation: buttonGlow 2s ease-in-out infinite;
+        }
+
+        .vote-btn.second {
+            background: linear-gradient(135deg, var(--silver), #A0A0A0);
+            color: white;
+            border-color: var(--silver);
+        }
+
+        .vote-btn.third {
+            background: linear-gradient(135deg, var(--bronze), #B8860B);
+            color: white;
+            border-color: var(--bronze);
+        }
+
+        @keyframes buttonGlow {
+            0%, 100% { box-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.8); }
+        }
+
+        /* Animated Vote Count */
+        .vote-count {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 6px;
+            font-size: 0.9em;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .score {
+            font-weight: 600;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+
+        .breakdown {
+            font-size: 0.85em;
+            color: #666;
+        }
+
+        /* Results Section */
+        .results-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow-md);
+            margin-top: 40px;
+            animation: fadeIn 1s ease-out 0.9s both;
+        }
+
+        .results-title {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #333;
+            text-align: center;
+        }
+
+        .total-votes {
+            text-align: center;
+            font-size: 1.1em;
+            color: #666;
+            margin-bottom: 20px;
+            transition: all var(--transition-base);
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .submit-button, .reset-button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-button {
+            background: var(--primary-gradient);
+            color: white;
+        }
+
+        .submit-button:not(:disabled):hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-button:not(:disabled):active {
+            transform: translateY(-1px);
+        }
+
+        .submit-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .reset-button {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            color: white;
+        }
+
+        .reset-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(220, 53, 69, 0.4);
+        }
+
+        .reset-button:active {
+            transform: translateY(-1px);
+        }
+
+        /* Confetti Animation */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--gold);
+            animation: confettiFall 3s ease-out forwards;
+            z-index: 1000;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(0) rotateZ(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotateZ(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Leaderboard */
+        .leaderboard {
+            margin-top: 30px;
+            display: none;
+        }
+
+        .leaderboard.visible {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .podium {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 15px;
+            margin-bottom: 30px;
+            height: 250px;
+        }
+
+        .podium-item {
+            flex: 1;
+            max-width: 200px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 10px 10px 0 0;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            animation: podiumRise 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) both;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .podium-item.first {
+            height: 200px;
+            background: linear-gradient(135deg, var(--gold), #FFA500);
+            color: white;
+            animation-delay: 0.2s;
+        }
+
+        .podium-item.second {
+            height: 160px;
+            background: linear-gradient(135deg, var(--silver), #A0A0A0);
+            color: white;
+            animation-delay: 0.1s;
+        }
+
+        .podium-item.third {
+            height: 120px;
+            background: linear-gradient(135deg, var(--bronze), #B8860B);
+            color: white;
+            animation-delay: 0s;
+        }
+
+        @keyframes podiumRise {
+            from {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .podium-rank {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .podium-name {
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .podium-score {
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .podium {
+                height: 200px;
+            }
+
+            .podium-item.first {
+                height: 150px;
+            }
+
+            .podium-item.second {
+                height: 120px;
+            }
+
+            .podium-item.third {
+                height: 90px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .submit-button, .reset-button {
+                width: 100%;
+            }
+        }
+
+        /* Loading Skeleton */
+        @keyframes skeleton {
+            0% { background-position: -200px 0; }
+            100% { background-position: calc(200px + 100%) 0; }
+        }
+
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 0px, #e0e0e0 40px, #f0f0f0 80px);
+            background-size: 200px 100%;
+            animation: skeleton 1.5s infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background Particles -->
+    <div class="bg-particles" id="particles"></div>
+
+    <div class="container">
+        <header>
+            <h1>Overflow Merch Design Poll</h1>
+            <p class="subtitle">Rank your top 3 favorite designs!</p>
+            <div class="instructions">
+                1st Place = 3 points | 2nd Place = 2 points | 3rd Place = 1 point
+            </div>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-text" id="progressText">Select your top 3 designs (0/3)</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <div class="gallery" id="gallery"></div>
+
+        <div class="results-section">
+            <h2 class="results-title">Poll Results</h2>
+            <div class="total-votes" id="totalVotes">Select your top 3 designs to see results</div>
+
+            <!-- Leaderboard Podium -->
+            <div class="leaderboard" id="leaderboard">
+                <div class="podium" id="podium"></div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="submit-button" id="submitBtn" onclick="submitVotes()" disabled>
+                    Submit Your Rankings
+                </button>
+                <button class="reset-button" onclick="resetPoll()">Reset Poll</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const designs = [
+            { id: 1, name: "Overflow Waterfall (White Text)", src: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=500&h=500&fit=crop" },
+            { id: 2, name: "Over Flow Split (Cream Text)", src: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500&h=500&fit=crop" },
+            { id: 3, name: "Overflow River Bend", src: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=500&h=500&fit=crop" },
+            { id: 4, name: "Overflow River Texture", src: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=500&h=500&fit=crop" },
+            { id: 5, name: "Overflow Waterfall Classic", src: "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=500&h=500&fit=crop" },
+            { id: 6, name: "Overflow Victoria Falls", src: "https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=500&h=500&fit=crop" },
+            { id: 7, name: "Overflow Minimal River", src: "https://images.unsplash.com/photo-1501854140801-50d01698950b?w=500&h=500&fit=crop" },
+            { id: 8, name: "Overflow River Bend (Teal)", src: "https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?w=500&h=500&fit=crop" },
+            { id: 9, name: "Overflow River Texture (Blue)", src: "https://images.unsplash.com/photo-1518173946687-a4c8892bbd9f?w=500&h=500&fit=crop" },
+            { id: 10, name: "Overflow Gentle River", src: "https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=500&h=500&fit=crop" },
+            { id: 11, name: "Over Flow Waterfall (Cream)", src: "https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=500&h=500&fit=crop" },
+            { id: 12, name: "Over Flow Split (Blue BG)", src: "https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?w=500&h=500&fit=crop" },
+            { id: 13, name: "Overflow Waterfall (Blue)", src: "https://images.unsplash.com/photo-1508515803898-7b7917d85aa3?w=500&h=500&fit=crop" },
+            { id: 14, name: "Overflow River Texture (Worn)", src: "https://images.unsplash.com/photo-1420593248178-d88870618ca0?w=500&h=500&fit=crop" }
+        ];
+
+        let scores = {};
+        let userRankings = { first: null, second: null, third: null };
+        let submitted = false;
+
+        // Initialize scores
+        designs.forEach(design => {
+            scores[design.id] = { first: 0, second: 0, third: 0 };
+        });
+
+        // Create animated background particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.width = (Math.random() * 20 + 5) + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Create confetti effect
+        function createConfetti() {
+            const colors = ['#FFD700', '#C0C0C0', '#CD7F32', '#667eea', '#764ba2'];
+            const confettiCount = 100;
+
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-10px';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = (Math.random() * 0.5) + 's';
+                confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                document.body.appendChild(confetti);
+
+                setTimeout(() => confetti.remove(), 3500);
+            }
+        }
+
+        // Update progress bar
+        function updateProgress() {
+            const count = Object.values(userRankings).filter(v => v !== null).length;
+            const percentage = (count / 3) * 100;
+
+            document.getElementById('progressFill').style.width = percentage + '%';
+            document.getElementById('progressText').textContent = `Select your top 3 designs (${count}/3)`;
+        }
+
+        // Select rank with animation
+        function selectRank(designId, rank) {
+            if (submitted) return;
+
+            const oldDesign = userRankings[rank];
+
+            // Toggle off if clicking same rank
+            if (oldDesign === designId) {
+                userRankings[rank] = null;
+            } else {
+                // Remove this design from any other rank
+                for (let r in userRankings) {
+                    if (userRankings[r] === designId) {
+                        userRankings[r] = null;
+                    }
+                }
+                userRankings[rank] = designId;
+            }
+
+            updateGallery();
+            updateSubmitButton();
+            updateProgress();
+        }
+
+        // Update submit button state
+        function updateSubmitButton() {
+            const btn = document.getElementById('submitBtn');
+            const count = Object.values(userRankings).filter(v => v !== null).length;
+            btn.disabled = count !== 3 || submitted;
+
+            if (!submitted) {
+                if (count === 0) {
+                    document.getElementById('totalVotes').textContent = 'Select your top 3 designs to see results';
+                } else {
+                    document.getElementById('totalVotes').textContent = `${count}/3 rankings selected`;
+                }
+            }
+        }
+
+        // Calculate score with animation
+        function calculateScore(design) {
+            return (scores[design.id].first * 3) + (scores[design.id].second * 2) + (scores[design.id].third * 1);
+        }
+
+        // Animate number counting
+        function animateValue(element, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const value = Math.floor(progress * (end - start) + start);
+                element.textContent = value + ' points';
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Create gallery
+        function createGallery() {
+            const gallery = document.getElementById('gallery');
+            gallery.innerHTML = '';
+
+            designs.forEach(design => {
+                const card = document.createElement('div');
+                card.className = 'design-card';
+
+                let rankBadge = '';
+                let cardClass = '';
+
+                if (userRankings.first === design.id) {
+                    cardClass = 'first-place';
+                    rankBadge = '<div class="rank-badge first">1st</div>';
+                } else if (userRankings.second === design.id) {
+                    cardClass = 'second-place';
+                    rankBadge = '<div class="rank-badge second">2nd</div>';
+                } else if (userRankings.third === design.id) {
+                    cardClass = 'third-place';
+                    rankBadge = '<div class="rank-badge third">3rd</div>';
+                }
+
+                card.className = `design-card ${cardClass}`;
+
+                const totalScore = calculateScore(design);
+                const breakdown = `🥇 ${scores[design.id].first} 🥈 ${scores[design.id].second} 🥉 ${scores[design.id].third}`;
+
+                card.innerHTML = `
+                    ${rankBadge}
+                    <div class="image-container">
+                        <img src="${design.src}" alt="${design.name}" loading="lazy">
+                    </div>
+                    <div class="card-footer">
+                        <div class="design-title">${design.name}</div>
+                        <div class="vote-buttons">
+                            <button class="vote-btn ${userRankings.first === design.id ? 'first' : ''}"
+                                    onclick="selectRank(${design.id}, 'first')"
+                                    ${submitted ? 'disabled' : ''}
+                                    aria-label="Vote 1st place for ${design.name}">
+                                1st Place
+                            </button>
+                            <button class="vote-btn ${userRankings.second === design.id ? 'second' : ''}"
+                                    onclick="selectRank(${design.id}, 'second')"
+                                    ${submitted ? 'disabled' : ''}
+                                    aria-label="Vote 2nd place for ${design.name}">
+                                2nd Place
+                            </button>
+                            <button class="vote-btn ${userRankings.third === design.id ? 'third' : ''}"
+                                    onclick="selectRank(${design.id}, 'third')"
+                                    ${submitted ? 'disabled' : ''}
+                                    aria-label="Vote 3rd place for ${design.name}">
+                                3rd Place
+                            </button>
+                        </div>
+                        ${submitted ? `
+                        <div class="vote-count">
+                            <span class="score" data-score="${totalScore}">${totalScore} points</span>
+                            <span class="breakdown">${breakdown}</span>
+                        </div>
+                        ` : ''}
+                    </div>
+                `;
+
+                gallery.appendChild(card);
+            });
+
+            // Animate score numbers if submitted
+            if (submitted) {
+                setTimeout(() => {
+                    document.querySelectorAll('.score').forEach(el => {
+                        const score = parseInt(el.dataset.score);
+                        animateValue(el, 0, score, 1000);
+                    });
+                }, 100);
+            }
+        }
+
+        // Update gallery
+        function updateGallery() {
+            createGallery();
+        }
+
+        // Create leaderboard podium
+        function createLeaderboard() {
+            const sortedDesigns = [...designs].sort((a, b) => calculateScore(b) - calculateScore(a));
+            const podium = document.getElementById('podium');
+            podium.innerHTML = '';
+
+            const positions = [
+                { design: sortedDesigns[1], class: 'second', rank: '2nd' },
+                { design: sortedDesigns[0], class: 'first', rank: '1st' },
+                { design: sortedDesigns[2], class: 'third', rank: '3rd' }
+            ];
+
+            positions.forEach(pos => {
+                if (pos.design) {
+                    const score = calculateScore(pos.design);
+                    const item = document.createElement('div');
+                    item.className = `podium-item ${pos.class}`;
+                    item.innerHTML = `
+                        <div class="podium-rank">${pos.rank}</div>
+                        <div class="podium-name">${pos.design.name}</div>
+                        <div class="podium-score">${score} pts</div>
+                    `;
+                    podium.appendChild(item);
+                }
+            });
+
+            document.getElementById('leaderboard').classList.add('visible');
+        }
+
+        // Submit votes with celebration
+        function submitVotes() {
+            if (Object.values(userRankings).filter(v => v !== null).length !== 3) {
+                alert('Please select all 3 rankings before submitting!');
+                return;
+            }
+
+            scores[userRankings.first].first++;
+            scores[userRankings.second].second++;
+            scores[userRankings.third].third++;
+
+            submitted = true;
+
+            const totalVoters = Math.max(
+                ...designs.map(d => scores[d.id].first + scores[d.id].second + scores[d.id].third)
+            );
+            document.getElementById('totalVotes').textContent = `Total Voters: ${totalVoters}`;
+
+            createGallery();
+            updateSubmitButton();
+            createConfetti();
+            createLeaderboard();
+
+            // Scroll to results
+            setTimeout(() => {
+                document.getElementById('leaderboard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 500);
+        }
+
+        // Reset poll
+        function resetPoll() {
+            if (confirm('Are you sure you want to reset all votes?')) {
+                designs.forEach(design => {
+                    scores[design.id] = { first: 0, second: 0, third: 0 };
+                });
+                userRankings = { first: null, second: null, third: null };
+                submitted = false;
+                document.getElementById('leaderboard').classList.remove('visible');
+                createGallery();
+                updateSubmitButton();
+                updateProgress();
+            }
+        }
+
+        // Initialize
+        createParticles();
+        createGallery();
+        updateSubmitButton();
+        updateProgress();
+    </script>
+</body>
+</html>
